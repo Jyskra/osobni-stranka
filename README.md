@@ -2,6 +2,8 @@
 
 Můj osobní web se zájmy, přehledem IT dovedností a kontaktem.
 
+[Otevřít nasazenou osobní stránku](https://jyskra.github.io/osobni-stranka/)
+
 ## Media rules
 
 | Pravidlo | Co se mění a proč |
