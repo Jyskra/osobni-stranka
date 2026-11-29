@@ -183,5 +183,22 @@ a:hover {
 }
 
 @media (forced-colors: active) {
-  /* TODO */
+  body,
+  .card {
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .card {
+    border: 0.125rem solid CanvasText;
+    backdrop-filter: none;
+  }
+
+  a {
+    color: LinkText;
+  }
+
+  a:focus-visible {
+    outline: 0.125rem solid CanvasText;
+  }
 }
