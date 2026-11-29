@@ -125,6 +125,16 @@ img {
   }
 }
 
+@media (prefers-color-scheme: dark) and (prefers-contrast: more) {
+  :root {
+    --bg: #000000;
+    --surface: #000000;
+    --text: #ffffff;
+    --link: #b8d8ff;
+    --focus: #ffdb66;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   /* TODO */
 }
