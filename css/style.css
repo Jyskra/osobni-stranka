@@ -101,7 +101,28 @@ img {
 }
 
 @media (prefers-contrast: more) {
-  /* TODO */
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --text: #000000;
+    --link: #003080;
+    --focus: #710025;
+  }
+
+  body,
+  .card {
+    background-image: none;
+  }
+
+  .card {
+    background-color: var(--surface);
+    backdrop-filter: none;
+    border: 0.125rem solid var(--text);
+  }
+
+  a {
+    text-decoration: underline;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
