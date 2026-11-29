@@ -125,8 +125,45 @@ img {
   }
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+.card {
+  animation: posun-karty 180ms ease-out;
+}
+
+@keyframes posun-karty {
+  from {
+    transform: translateY(0.375rem);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+a {
+  text-underline-offset: 0.12em;
+  transition: text-underline-offset 150ms ease;
+}
+
+a:hover {
+  text-underline-offset: 0.25em;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  /* TODO */
+  html {
+    scroll-behavior: auto;
+  }
+
+  .card {
+    animation: none;
+  }
+
+  a {
+    transition: none;
+  }
 }
 
 @media (prefers-reduced-transparency: reduce) {
