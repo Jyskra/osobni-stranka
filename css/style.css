@@ -3,8 +3,9 @@
   --bg: #f5f7fb;
   --surface: #ffffff;
   --text: #1f2937;
-  --link: #184caa;
+  --link: #173b78;
   --focus: #dc143c;
+  --glow: #e3ebff;
 }
 
 a:focus-visible {
@@ -14,6 +15,11 @@ a:focus-visible {
 }
 
 body {
+    background-image: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--link) 12%, var(--bg)),
+    var(--bg)
+  );
   overflow-wrap: anywhere;
   background-color: var(--bg);
   color: var(--text);
@@ -21,6 +27,8 @@ body {
 
 .card {
   background-color: var(--surface);
+  background-color: color-mix(in srgb, var(--surface) 80%, transparent);
+  backdrop-filter: blur(0.375rem);
 }
 
 a {
@@ -97,6 +105,7 @@ img {
     --text: #edf2f7;
     --link: #a8c7ff;
     --focus: #ff90ac;
+    --glow: #263755;
   }
 }
 
@@ -109,7 +118,7 @@ img {
     --focus: #710025;
   }
 
-  body,
+    body,
   .card {
     background-image: none;
   }
@@ -135,14 +144,71 @@ img {
   }
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+.card {
+  animation: posun-karty 180ms ease-out;
+}
+
+@keyframes posun-karty {
+  from {
+    transform: translateY(0.375rem);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+a {
+  text-underline-offset: 0.12em;
+  transition: text-underline-offset 150ms ease;
+}
+
+a:hover {
+  text-underline-offset: 0.25em;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  /* TODO */
+  html {
+    scroll-behavior: auto;
+  }
+
+  .card {
+    animation: none;
+  }
+
+  a {
+    transition: none;
+  }
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  /* TODO */
+  .card {
+    background-color: var(--surface);
+    backdrop-filter: none;
+  }
 }
 
 @media (forced-colors: active) {
-  /* TODO */
+  body,
+  .card {
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .card {
+    border: 0.125rem solid CanvasText;
+    backdrop-filter: none;
+  }
+
+  a {
+    color: LinkText;
+  }
+
+  a:focus-visible {
+    outline: 0.125rem solid CanvasText;
+  }
 }
